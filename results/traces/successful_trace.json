@@ -1,16 +1,15 @@
 {
-  "id": "4747ae18-e531-4903-8516-ea45a317580d",
-  "trace_id": "4747ae18-e531-4903-8516-ea45a317580d",
-  "name": "visit_confirmation_V02",
+  "id": "4b93bcc3-2903-493a-a9d0-ee6eec912649",
+  "trace_id": "4b93bcc3-2903-493a-a9d0-ee6eec912649",
+  "name": "langgraph_visit_V02",
   "run_type": "chain",
   "project_name": "voice-repair-agent-demo",
-  "start_time": "2026-12-28T05:44:25.744638+00:00",
-  "end_time": "2026-12-28T05:44:25.777541+00:00",
+  "start_time": "2026-12-28T06:10:23.220633+00:00",
+  "end_time": "2026-12-28T06:10:24.264422+00:00",
   "status": "success",
   "inputs": {
     "visit_id": "V02",
     "dtmf_input": "1",
-    "simulated_no_answer": false,
     "customer_utterance": "मेरी वाशिंग मशीन स्पिन नहीं कर रही है, शिव मंदिर के पास घर है, सुबह 9 से 11 बजे ठीक रहेगा।"
   },
   "outputs": {
@@ -28,99 +27,8 @@
       "human_priority": "normal",
       "one_line_reason": "Customer confirmed 09:00-11:00 with Priya Nair (landmark: शिव मंदिर के पास).",
       "waitlist_fill": null
-    },
-    "escalate_to_human": false,
-    "agent_sequence": [
-      "calling_agent",
-      "detail_agent",
-      "decision_agent"
-    ]
+    }
   },
   "error": null,
-  "child_runs": [
-    {
-      "id": "4af554c4-802a-4954-aac7-b735efd1a3f0",
-      "trace_id": "4747ae18-e531-4903-8516-ea45a317580d",
-      "parent_run_id": "4747ae18-e531-4903-8516-ea45a317580d",
-      "name": "calling_agent",
-      "run_type": "chain",
-      "start_time": "2026-12-28T05:44:25.744683+00:00",
-      "end_time": "2026-12-28T05:44:25.756861+00:00",
-      "status": "success",
-      "inputs": {
-        "dtmf": "1"
-      },
-      "outputs": {
-        "call_status": "confirmed",
-        "next_route": "detail"
-      },
-      "error": null
-    },
-    {
-      "id": "13e26a30-0848-49a1-916d-d1c186739b6f",
-      "trace_id": "4747ae18-e531-4903-8516-ea45a317580d",
-      "parent_run_id": "4747ae18-e531-4903-8516-ea45a317580d",
-      "name": "detail_agent",
-      "run_type": "chain",
-      "start_time": "2026-12-28T05:44:25.756927+00:00",
-      "end_time": "2026-12-28T05:44:25.757499+00:00",
-      "status": "success",
-      "inputs": {
-        "utterance": "मेरी वाशिंग मशीन स्पिन नहीं कर रही है, शिव मंदिर के पास घर है, सुबह 9 से 11 बजे ठीक रहेगा।"
-      },
-      "outputs": {
-        "extracted_details": {
-          "language_detected": "hi",
-          "intent": "confirm",
-          "customer_available": true,
-          "appliance_type": "Washing Machine",
-          "appliance_problem": "Washing machine spin cycle not working",
-          "address_landmark": "शिव मंदिर के पास",
-          "preferred_time_slot": "09:00-11:00",
-          "raw_time_expression": "9 से 11",
-          "urgency": "normal",
-          "needs_clarification": false,
-          "clarification_reason": null,
-          "has_faq_question": false,
-          "faq_question": null,
-          "dnd_requested": false,
-          "confidence": 0.93
-        },
-        "next_route": "decision"
-      },
-      "error": null
-    },
-    {
-      "id": "1d0fa258-1287-4a08-93c7-efc56a3cf2b3",
-      "trace_id": "4747ae18-e531-4903-8516-ea45a317580d",
-      "parent_run_id": "4747ae18-e531-4903-8516-ea45a317580d",
-      "name": "decision_agent",
-      "run_type": "chain",
-      "start_time": "2026-12-28T05:44:25.757523+00:00",
-      "end_time": "2026-12-28T05:44:25.777528+00:00",
-      "status": "success",
-      "inputs": {
-        "call_status": "confirmed"
-      },
-      "outputs": {
-        "decision": {
-          "visit_id": "V02",
-          "customer_id": "C02",
-          "decision_action": "confirmed_slot",
-          "assigned_technician_id": "T2",
-          "assigned_technician_name": "Priya Nair",
-          "assigned_slot": "09:00-11:00",
-          "slot_freed": false,
-          "freed_technician_id": null,
-          "freed_slot": null,
-          "escalate_to_human": false,
-          "human_priority": "normal",
-          "one_line_reason": "Customer confirmed 09:00-11:00 with Priya Nair (landmark: शिव मंदिर के पास).",
-          "waitlist_fill": null
-        },
-        "escalate_to_human": false
-      },
-      "error": null
-    }
-  ]
+  "child_runs": []
 }
