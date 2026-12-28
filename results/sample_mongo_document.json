@@ -1,0 +1,26 @@
+{
+  "_id": "a485eeab7981428aab380d6f",
+  "visit_id": "V09",
+  "customer_id": "C09",
+  "customer_name": "Imran Khan",
+  "trace_id": "2f02accf-d420-4f23-aa9f-7aa2b5366ae6",
+  "agent_sequence": [
+    "calling_agent",
+    "detail_agent",
+    "decision_agent"
+  ],
+  "call_status": "confirmed",
+  "rag_used": false,
+  "rag_hit": null,
+  "escalate_to_human": true,
+  "human_priority": "urgent_safety",
+  "human_handoff_reason": "URGENT SAFETY HAZARD: Customer reported burning smell / possible electrical fault.",
+  "decision_action": "human_handoff",
+  "one_line_reason": "Customer reported burning smell from Microwave; gave shutoff safety warning and escalated to human/senior dispatch (holding 16:00-18:00 with Rajesh Kumar).",
+  "slot_assigned": "16:00-18:00",
+  "technician_id": "T1",
+  "slot_freed": false,
+  "freed_slot": null,
+  "error": null,
+  "created_at": "2026-12-28T05:39:21.246175+00:00"
+}

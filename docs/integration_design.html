@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-Page Integration Design — SevaFix Voice AI</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --border: #cbd5e1;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --danger: #b91c1c;
+      --amber: #b45309;
+      --blue: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #eef2f6;
+      line-height: 1.42;
+      font-size: 13px;
+    }
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 26px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .top h1 { margin: 0; font-size: 19px; letter-spacing: -0.02em; }
+    .top .sub { font-size: 12px; color: var(--muted); }
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--panel);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .diagram-box h2, .card h2 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+    ul { margin: 4px 0 0; padding-left: 17px; }
+    li { margin-bottom: 4px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { border: none; padding: 10px; max-width: 100%; }
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <div>
+        <h1>Voice AI Repair Confirmation — One-Page Booking Platform Integration</h1>
+        <div class="sub">Plugging LangGraph + LangChain + RAG + PostgreSQL + MongoDB into an existing Home Services Platform</div>
+      </div>
+      <div class="sub"><strong>Architecture Blueprint</strong> · No-Code Integration View</div>
+    </div>
+
+    <div class="diagram-box">
+      <h2>End-to-End Integration Architecture</h2>
+      <svg viewBox="0 0 1040 235" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+
+        <!-- Booking Platform -->
+        <rect x="12" y="25" width="190" height="80" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="107" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Existing Booking Platform</text>
+        <text x="107" y="70" text-anchor="middle" font-size="10.5" fill="#334155">Orders · CRM · Dispatch App</text>
+        <text x="107" y="86" text-anchor="middle" font-size="10" fill="#475569">6 PM Daily Sync + Webhooks</text>
+
+        <!-- API & Webhook Gateway -->
+        <rect x="265" y="25" width="215" height="80" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+        <text x="372" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Integration API &amp; Webhook GW</text>
+        <text x="372" y="68" text-anchor="middle" font-size="10.5" fill="#334155">REST + HMAC Signature Check</text>
+        <text x="372" y="85" text-anchor="middle" font-size="10" fill="#475569">Idempotency Key + Outbox Queue</text>
+
+        <!-- Telephony -->
+        <rect x="265" y="142" width="215" height="75" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+        <text x="372" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Telephony (Twilio / Exotel)</text>
+        <text x="372" y="185" text-anchor="middle" font-size="10.5" fill="#334155">Outbound PSTN · DTMF · Hindi/EN</text>
+        <text x="372" y="201" text-anchor="middle" font-size="10" fill="#475569">ASR Speech-to-Text + TTS</text>
+
+        <!-- LangGraph Engine -->
+        <rect x="545" y="25" width="230" height="80" rx="6" fill="#e6f4f2" stroke="#0f766e" stroke-width="1.8"/>
+        <text x="660" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">LangGraph Multi-Agent Engine</text>
+        <text x="660" y="67" text-anchor="middle" font-size="10.5" fill="#0f766e">Calling → Detail → RAG → Decision</text>
+        <text x="660" y="85" text-anchor="middle" font-size="10" fill="#475569">LangChain + Gemini + LangSmith</text>
+
+        <!-- Human Desk -->
+        <rect x="545" y="142" width="230" height="75" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+        <text x="660" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Human Escalation Desk</text>
+        <text x="660" y="185" text-anchor="middle" font-size="10.5" fill="#334155">Urgent Safety · Price Quotes</text>
+        <text x="660" y="201" text-anchor="middle" font-size="10" fill="#475569">Slot Conflicts · Ambiguous Times</text>
+
+        <!-- PostgreSQL -->
+        <rect x="838" y="22" width="190" height="88" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+        <text x="933" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">PostgreSQL (ACID)</text>
+        <text x="933" y="63" text-anchor="middle" font-size="10" fill="#334155">customers · technicians · visits</text>
+        <text x="933" y="79" text-anchor="middle" font-size="10" fill="#334155">waiting_list · call_responses</text>
+        <text x="933" y="95" text-anchor="middle" font-size="10" font-weight="600" fill="#0f766e">final_schedule (UNIQUE slot)</text>
+
+        <!-- MongoDB -->
+        <rect x="838" y="138" width="190" height="82" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+        <text x="933" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">MongoDB (Logs &amp; JSON)</text>
+        <text x="933" y="179" text-anchor="middle" font-size="10" fill="#334155">call_transcripts (HI / EN)</text>
+        <text x="933" y="195" text-anchor="middle" font-size="10" fill="#334155">extracted_details (JSON)</text>
+        <text x="933" y="211" text-anchor="middle" font-size="10" fill="#334155">agent_decision_logs</text>
+
+        <!-- Arrows -->
+        <line x1="202" y1="54" x2="262" y2="54" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="265" y1="80" x2="205" y2="80" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="372" y1="105" x2="372" y2="139" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="395" y1="142" x2="395" y2="108" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="480" y1="65" x2="542" y2="65" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="660" y1="105" x2="660" y2="139" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="775" y1="58" x2="835" y2="58" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="775" y1="86" x2="835" y2="165" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>1. Platform &amp; Service APIs</h2>
+        <ul>
+          <li><code>POST /v1/campaigns/confirmations</code> — Booking platform pushes tomorrow's 10 visits, 3 technicians, and 4 waiting-list customers at 6:00 PM.</li>
+          <li><code>POST /v1/customers/{id}/dnd</code> — Syncs opt-outs before any dialing batch begins.</li>
+          <li><code>GET /v1/schedule/{visit_date}</code> — Pulls finalized technician schedule + one-line decision reasons.</li>
+          <li><code>GET /v1/handoffs</code> &amp; <code>POST /v1/handoffs/{id}/resolve</code> — Human ops dashboard reads escalations and commits final slot overrides.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Webhooks (Signed &amp; Idempotent)</h2>
+        <ul>
+          <li><strong>Telephony → Gateway:</strong> <code>/webhooks/telephony/dtmf</code> (keys 1/2/3/7 or <code>no-answer</code>) and <code>/webhooks/telephony/asr</code> (Hindi/English speech text).</li>
+          <li><strong>Voice AI → Booking Platform:</strong> <code>schedule.confirmed</code>, <code>schedule.waitlist_filled</code>, <code>handoff.urgent_safety</code>, <code>customer.dnd_opted_out</code>.</li>
+          <li><strong>Protection:</strong> HMAC-SHA256 signature verification + <code>Idempotency-Key</code> (<code>CallSid + TurnIndex</code>) prevents duplicate processing on webhook retries.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Database Tables &amp; Responsibilities</h2>
+        <ul>
+          <li><strong>PostgreSQL (ACID + Constraints):</strong> <code>customers</code> (<code>do_not_call</code>), <code>technicians</code>, <code>visits</code>, <code>waiting_list</code>, <code>call_responses</code>, and <code>final_schedule</code> with <code>UNIQUE (technician_id, visit_date, slot_code)</code>.</li>
+          <li><strong>MongoDB (Flexible AI Documents):</strong> <code>call_transcripts</code> (multi-turn Hindi/English turns), <code>extracted_details</code> (Pydantic JSON), <code>agent_decision_logs</code> (RAG hits, LangSmith trace IDs, escalation flags).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Failure Handling &amp; Resilience</h2>
+        <ul>
+          <li><strong>No Answer / Dropped Call:</strong> Logged in <code>call_responses</code>; max 2 automated retries (+45 min), then held for human callback (no blind technician dispatch).</li>
+          <li><strong>LLM / RAG Failure:</strong> 2 retries + circuit breaker → deterministic safety/DND rules or immediate <code>human_handoff</code>; never guesses unknown repair prices.</li>
+          <li><strong>Double-Booking Race:</strong> Waitlist assignment uses <code>SELECT ... FOR UPDATE</code> + DB unique constraint; conflict automatically retries next open tech.</li>
+          <li><strong>Webhook Outage:</strong> Transactional outbox + exponential backoff retries → Dead-Letter Queue (DLQ) alerts ops.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

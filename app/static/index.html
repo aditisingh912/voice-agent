@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SevaFix Voice AI Operations Workbench</title>
+  <link rel="icon" href="data:," />
+  <meta name="description" content="Interactive simulator for SevaFix Voice AI confirmation agent, Hindi/English detail extraction, RAG FAQ, and conflict-free technician scheduling." />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #dfe3ea;
+      --text: #0f172a;
+      --muted: #526074;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f2;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --info: #1d4ed8;
+      --info-soft: #eff6ff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover { background: var(--surface-subtle); border-color: #cbd5e1; }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    button.primary:hover { background: #0d625b; }
+    button.secondary {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+    button.secondary:hover { background: #334155; }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .stat-card .label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .stat-card .val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-subtle);
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .panel-body { padding: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    select, textarea, input[type="text"] {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 74px; resize: vertical; }
+
+    .field { margin-bottom: 14px; }
+
+    .dtmf-pad {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .dtmf-btn {
+      padding: 8px 4px;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .dtmf-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .ivr-box {
+      background: #f1f5f9;
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 12px 16px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--surface);
+    }
+    .tab-pane { display: none; padding: 16px; }
+    .tab-pane.active { display: block; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .b-green { background: var(--accent-soft); color: var(--accent); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    .b-amber { background: var(--warn-soft); color: var(--warn); }
+    .b-blue { background: var(--info-soft); color: var(--info); }
+    .b-gray { background: #e2e8f0; color: #334155; }
+
+    pre.json-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      overflow-x: auto;
+      max-height: 320px;
+      margin: 8px 0 0;
+    }
+
+    .banner-status {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      display: none;
+    }
+    .banner-status.show { display: block; }
+    .banner-ok { background: var(--accent-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .banner-warn { background: var(--warn-soft); color: #92400e; border: 1px solid #fde68a; }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 110px repeat(3, 1fr);
+      gap: 8px;
+    }
+    .grid-head {
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 6px;
+    }
+    .slot-cell {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      min-height: 82px;
+      font-size: 0.78rem;
+      background: #fff;
+    }
+    .slot-cell.empty {
+      background: #fafafa;
+      color: var(--muted);
+      border-style: dashed;
+    }
+    .slot-cell.urgent { border-left: 3px solid var(--danger); background: #fffafa; }
+    .slot-cell.confirmed { border-left: 3px solid var(--accent); }
+    .slot-cell.waitlist { border-left: 3px solid var(--info); }
+    .slot-cell.held { border-left: 3px solid var(--warn); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>SevaFix Voice AI Operations Workbench</h1>
+      <p>LangGraph Calling · Multilingual Detail Agent (HI/EN) · Grounded RAG · PostgreSQL + MongoDB</p>
+    </div>
+    <div class="toolbar">
+      <button id="btn-run-campaign" class="primary">Run 10-Customer Campaign</button>
+      <button id="btn-run-cases" class="secondary">Run All 8 Test Cases</button>
+      <button id="btn-test-db">Verify No Double-Booking</button>
+      <button id="btn-reset">Reset Seed</button>
+      <a href="/api/integration-page" target="_blank"><button type="button">Integration Design Page</button></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="banner-status"></div>
+
+    <section class="stats-strip">
+      <div class="stat-card"><div class="label">Visit Date</div><div class="val" id="stat-date">—</div></div>
+      <div class="stat-card"><div class="label">Scheduled Slots</div><div class="val" id="stat-scheduled">0 / 12</div></div>
+      <div class="stat-card"><div class="label">Waitlist Assigned</div><div class="val" id="stat-waitlist">0 / 4</div></div>
+      <div class="stat-card"><div class="label">Human Escalations</div><div class="val" id="stat-human">0</div></div>
+      <div class="stat-card"><div class="label">Call Responses Logged</div><div class="val" id="stat-calls">0</div></div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Left: Call Simulator -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Interactive Call Simulator</h2>
+          <span id="sim-lang-badge" class="badge b-gray">Ready</span>
+        </div>
+        <div class="panel-body">
+          <div class="field">
+            <label for="select-visit">Select Booked Visit (V01–V10)</label>
+            <select id="select-visit"></select>
+          </div>
+
+          <div class="ivr-box" id="ivr-prompt-box">
+            Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+          </div>
+
+          <div class="field">
+            <label>Customer Keypad Response (DTMF / Telephony Event)</label>
+            <div class="dtmf-pad">
+              <button type="button" class="dtmf-btn active" data-dtmf="1">1 Confirm</button>
+              <button type="button" class="dtmf-btn" data-dtmf="2">2 Cancel</button>
+              <button type="button" class="dtmf-btn" data-dtmf="3">3 Resched</button>
+              <button type="button" class="dtmf-btn" data-dtmf="7">7 Wrong</button>
+              <button type="button" class="dtmf-btn" data-dtmf="NA">No Ans</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="utterance-input">Customer Speech / Free Text (Hindi, Hinglish, or English)</label>
+            <textarea id="utterance-input" placeholder="e.g., मेरी वाशिंग मशीन स्पिन नहीं कर रही है, शिव मंदिर के पास, सुबह 9 से 11 बजे"></textarea>
+            <div class="preset-row">
+              <button type="button" class="chip" data-preset="hindi">Hindi Confirm</button>
+              <button type="button" class="chip" data-preset="case3">Case 3: Not Home</button>
+              <button type="button" class="chip" data-preset="case4">Case 4: After Lunch</button>
+              <button type="button" class="chip" data-preset="case5">Case 5: Full Slot 9-11</button>
+              <button type="button" class="chip" data-preset="case6">Case 6: Burning Smell</button>
+              <button type="button" class="chip" data-preset="case7">Case 7: Repair Cost?</button>
+              <button type="button" class="chip" data-preset="case8">Case 8: Do Not Call</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="btn-simulate-call" class="primary" style="flex:1;">Run Agent Graph</button>
+            <button id="btn-mic" type="button" title="Dictate using browser microphone">Speak (HI/EN)</button>
+            <button id="btn-speak-reply" type="button" title="Read agent reply aloud">TTS</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <label>Latest Execution Output & Extracted JSON</label>
+            <div id="latest-summary" style="font-size:0.84rem; margin-bottom:6px;"></div>
+            <pre id="latest-json" class="json-box">{}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Schedule, Test Cases, Human Queue, Call Audit -->
+      <section class="panel">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tab-schedule">Technician Schedule (PostgreSQL)</button>
+          <button class="tab-btn" data-tab="tab-cases">8 Test Cases</button>
+          <button class="tab-btn" data-tab="tab-human">Human Queue (MongoDB)</button>
+          <button class="tab-btn" data-tab="tab-calls">Call Responses & Waitlist</button>
+        </div>
+
+        <div id="tab-schedule" class="tab-pane active">
+          <div id="schedule-matrix" class="schedule-grid"></div>
+          <h3 style="margin:18px 0 8px; font-size:0.88rem;">Schedule Rows (ORDER BY technician_id, slot_code)</h3>
+          <div style="overflow-x:auto;">
+            <table id="schedule-table">
+              <thead>
+                <tr>
+                  <th>Tech</th><th>Slot</th><th>Visit</th><th>Customer</th><th>Appliance</th><th>Status</th><th>One-Line Decision Reason</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-cases" class="tab-pane">
+          <p style="margin-top:0; font-size:0.84rem; color:var(--muted);">
+            Click <strong>Run All 8 Test Cases</strong> above to execute each scenario independently against a clean 10-visit / 3-tech / 4-waitlist snapshot.
+          </p>
+          <div style="overflow-x:auto;">
+            <table id="cases-table">
+              <thead>
+                <tr>
+                  <th>#</th><th>Scenario</th><th>Status</th><th>Graph Path</th><th>Human?</th><th>One-Line Reason</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-human" class="tab-pane">
+          <p style="margin-top:0; font-size:0.84rem; color:var(--muted);">
+            Result of MongoDB query: <code>db.agent_decision_logs.find({"escalate_to_human": true}).sort({"created_at": -1})</code>
+          </p>
+          <div style="overflow-x:auto;">
+            <table id="human-table">
+              <thead>
+                <tr><th>Visit</th><th>Customer</th><th>Priority</th><th>Reason</th><th>Decision</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <pre id="mongo-sample-json" class="json-box">Run campaign or a call to inspect MongoDB document.</pre>
+        </div>
+
+        <div id="tab-calls" class="tab-pane">
+          <h3 style="margin-top:0; font-size:0.88rem;">All Saved Call Responses (PostgreSQL <code>call_responses</code>)</h3>
+          <div style="overflow-x:auto; margin-bottom:16px;">
+            <table id="calls-table">
+              <thead>
+                <tr><th>ID</th><th>Visit</th><th>Customer</th><th>Call Status</th><th>DTMF</th><th>DND?</th><th>Summary</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <h3 style="margin:0 0 8px; font-size:0.88rem;">Waiting List (4 Customers)</h3>
+          <div style="overflow-x:auto;">
+            <table id="waitlist-table">
+              <thead>
+                <tr><th>WL ID</th><th>Customer</th><th>Appliance</th><th>Preferred Slot</th><th>Status</th><th>Assigned Visit</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SLOTS = ["09:00-11:00", "11:00-13:00", "14:00-16:00", "16:00-18:00"];
+    const PRESETS = {
+      hindi: { dtmf: "1", text: "मेरी वाशिंग मशीन स्पिन नहीं कर रही है, शिव मंदिर के पास घर है, सुबह 9 से 11 बजे आ जाइए।" },
+      case3: { dtmf: "1", text: "Actually, I will not be home" },
+      case4: { dtmf: "3", text: "Come sometime after lunch, maybe" },
+      case5: { dtmf: "3", text: "Please reschedule me to 09:00-11:00 morning slot, near D-Mart Entrance, fridge freezer icing." },
+      case6: { dtmf: "1", text: "There is a burning smell coming from the microwave near the plug, Central Post Office, 4 to 6 PM." },
+      case7: { dtmf: "1", text: "How much will the repair cost?" },
+      case8: { dtmf: "1", text: "Do not call me again" },
+    };
+
+    let selectedDtmf = "1";
+    let initialVisits = [];
+    let technicians = [];
+    let latestReplyText = "";
+
+    function showBanner(msg, isWarn = false) {
+      const el = document.getElementById("status-banner");
+      el.textContent = msg;
+      el.className = "banner-status show " + (isWarn ? "banner-warn" : "banner-ok");
+    }
+
+    function statusBadge(status) {
+      if (["confirmed", "rescheduled"].includes(status)) return `<span class="badge b-green">${status}</span>`;
+      if (["waitlist_assigned"].includes(status)) return `<span class="badge b-blue">${status}</span>`;
+      if (["urgent_safety_dispatch", "dnd_opt_out", "wrong_key"].includes(status)) return `<span class="badge b-red">${status}</span>`;
+      if (["held_pending_human", "no_answer"].includes(status)) return `<span class="badge b-amber">${status}</span>`;
+      return `<span class="badge b-gray">${status}</span>`;
+    }
+
+    function renderBootstrap(data) {
+      initialVisits = data.initial_visits || initialVisits;
+      technicians = data.technicians || technicians;
+      document.getElementById("stat-date").textContent = data.visit_date || "—";
+
+      const sel = document.getElementById("select-visit");
+      if (sel.options.length === 0 && initialVisits.length) {
+        initialVisits.forEach(v => {
+          const opt = document.createElement("option");
+          opt.value = v.visit_id;
+          opt.textContent = `${v.visit_id} · ${v.customer_name} (${v.appliance_type}, ${v.slot_code}, ${v.technician_id})`;
+          sel.appendChild(opt);
+        });
+        updateIvrPrompt();
+      }
+      renderSchedule(data.schedule || []);
+      renderCalls(data.call_responses || []);
+      renderWaitlist(data.waiting_list || []);
+      renderHumanQueue(data.human_handoff_cases || []);
+    }
+
+    function updateIvrPrompt() {
+      const vid = document.getElementById("select-visit").value;
+      const v = initialVisits.find(x => x.visit_id === vid);
+      if (!v) return;
+      document.getElementById("ivr-prompt-box").textContent =
+        `Namaste ${v.customer_name}! Calling from SevaFix regarding tomorrow's ${v.appliance_type} visit (${v.slot_code}). Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.`;
+    }
+
+    function renderSchedule(rows) {
+      document.getElementById("stat-scheduled").textContent = `${rows.length} / 12`;
+      const matrix = document.getElementById("schedule-matrix");
+      matrix.innerHTML = "";
+      matrix.insertAdjacentHTML("beforeend", `<div class="grid-head">Slot</div>`);
+      technicians.forEach(t => {
+        matrix.insertAdjacentHTML("beforeend", `<div class="grid-head">${t.technician_id} · ${t.name}</div>`);
+      });
+      SLOTS.forEach(slot => {
+        matrix.insertAdjacentHTML("beforeend", `<div class="grid-head">${slot}</div>`);
+        technicians.forEach(t => {
+          const hit = rows.find(r => r.technician_id === t.technician_id && r.slot_code === slot);
+          if (!hit) {
+            matrix.insertAdjacentHTML("beforeend", `<div class="slot-cell empty">OPEN</div>`);
+          } else {
+            let cls = "confirmed";
+            if (hit.status === "urgent_safety_dispatch") cls = "urgent";
+            else if (hit.status === "waitlist_assigned") cls = "waitlist";
+            else if (hit.status === "held_pending_human") cls = "held";
+            matrix.insertAdjacentHTML("beforeend",
+              `<div class="slot-cell ${cls}">
+                <strong>${hit.visit_id} · ${hit.customer_name}</strong><br/>
+                ${hit.appliance_type}<br/>
+                ${statusBadge(hit.status)}
+              </div>`
+            );
+          }
+        });
+      });
+
+      const tbody = document.querySelector("#schedule-table tbody");
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.technician_id} (${r.technician_name})</td>
+          <td><code>${r.slot_code}</code></td>
+          <td><strong>${r.visit_id}</strong></td>
+          <td>${r.customer_name}</td>
+          <td>${r.appliance_type}</td>
+          <td>${statusBadge(r.status)}</td>
+          <td>${r.decision_reason}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderCalls(rows) {
+      document.getElementById("stat-calls").textContent = rows.length;
+      document.querySelector("#calls-table tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.response_id}</td>
+          <td><strong>${r.visit_id}</strong></td>
+          <td>${r.customer_name}</td>
+          <td>${statusBadge(r.call_status)}</td>
+          <td><code>${r.dtmf_key ?? "—"}</code></td>
+          <td>${r.do_not_call ? '<span class="badge b-red">DND</span>' : "No"}</td>
+          <td>${r.raw_response_summary || ""}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderWaitlist(rows) {
+      const assigned = rows.filter(r => r.status === "assigned").length;
+      document.getElementById("stat-waitlist").textContent = `${assigned} / ${rows.length}`;
+      document.querySelector("#waitlist-table tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.waitlist_id}</strong></td>
+          <td>${r.customer_name}</td>
+          <td>${r.appliance_type}</td>
+          <td><code>${r.preferred_slot}</code></td>
+          <td>${statusBadge(r.status)}</td>
+          <td>${r.assigned_visit_id || "—"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderHumanQueue(docs) {
+      document.getElementById("stat-human").textContent = docs.length;
+      document.querySelector("#human-table tbody").innerHTML = docs.map(d => `
+        <tr>
+          <td><strong>${d.visit_id}</strong></td>
+          <td>${d.customer_name || "—"}</td>
+          <td><span class="badge ${d.human_priority === 'urgent_safety' ? 'b-red' : 'b-amber'}">${d.human_priority}</span></td>
+          <td>${d.human_handoff_reason || d.one_line_reason}</td>
+          <td>${d.decision_action}</td>
+        </tr>
+      `).join("");
+      if (docs.length) {
+        document.getElementById("mongo-sample-json").textContent = JSON.stringify(docs[0], null, 2);
+      }
+    }
+
+    function renderTestCases(cases) {
+      document.querySelector("#cases-table tbody").innerHTML = cases.map(c => `
+        <tr>
+          <td><strong>${c.case_number}</strong></td>
+          <td>${c.title}</td>
+          <td>${statusBadge(c.call_status)}</td>
+          <td><code>${(c.agent_sequence || []).join(" → ")}</code></td>
+          <td>${c.escalate_to_human ? '<span class="badge b-amber">YES</span>' : '<span class="badge b-green">NO</span>'}</td>
+          <td>${c.decision?.one_line_reason || ""}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".dtmf-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".dtmf-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedDtmf = btn.dataset.dtmf;
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const p = PRESETS[chip.dataset.preset];
+        if (!p) return;
+        selectedDtmf = p.dtmf;
+        document.querySelectorAll(".dtmf-btn").forEach(b => b.classList.toggle("active", b.dataset.dtmf === p.dtmf));
+        document.getElementById("utterance-input").value = p.text;
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("select-visit").addEventListener("change", updateIvrPrompt);
+
+    document.getElementById("btn-reset").addEventListener("click", async () => {
+      const res = await fetch("/api/reset", { method: "POST" });
+      const data = await res.json();
+      renderBootstrap(data);
+      showBanner("Database reset to initial 10 booked visits, 3 technicians, and 4 waiting-list customers.");
+    });
+
+    document.getElementById("btn-run-campaign").addEventListener("click", async () => {
+      const res = await fetch("/api/run-campaign", { method: "POST" });
+      const data = await res.json();
+      renderSchedule(data.final_schedule);
+      renderCalls(data.call_responses);
+      renderWaitlist(data.waiting_list);
+      renderHumanQueue(data.human_handoff_cases);
+      document.getElementById("latest-summary").textContent =
+        `10-Customer Campaign Complete | Waitlist assigned: ${data.waitlist_assignments.length} | Double-booking blocked: ${data.double_booking_blocked}`;
+      document.getElementById("latest-json").textContent = JSON.stringify(data.waitlist_assignments, null, 2);
+      showBanner(`Campaign complete! ${data.waitlist_assignments.length} waiting-list customers assigned to freed/open slots; double-booking guard passed.`);
+    });
+
+    document.getElementById("btn-run-cases").addEventListener("click", async () => {
+      const res = await fetch("/api/run-test-cases", { method: "POST" });
+      const data = await res.json();
+      renderTestCases(data.cases);
+      document.querySelector('[data-tab="tab-cases"]').click();
+      showBanner("Executed all 8 required test cases independently against clean initial snapshot.");
+    });
+
+    document.getElementById("btn-test-db").addEventListener("click", async () => {
+      const res = await fetch("/api/test-double-booking", { method: "POST" });
+      const data = await res.json();
+      showBanner(data.message, data.double_booking_allowed);
+    });
+
+    document.getElementById("btn-simulate-call").addEventListener("click", async () => {
+      const visitId = document.getElementById("select-visit").value;
+      const utterance = document.getElementById("utterance-input").value;
+      const noAns = selectedDtmf === "NA";
+      const res = await fetch("/api/simulate-call", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          visit_id: visitId,
+          dtmf_input: noAns ? null : selectedDtmf,
+          customer_utterance: utterance,
+          simulated_no_answer: noAns,
+        }),
+      });
+      const data = await res.json();
+      const st = data.final_state;
+      latestReplyText = st.final_customer_message || "";
+      document.getElementById("sim-lang-badge").textContent = st.extracted_details?.language_detected || st.call_status || "Done";
+      document.getElementById("latest-summary").innerHTML =
+        `<strong>Path:</strong> ${(st.agent_sequence || []).join(" → ")}<br/><strong>Reply:</strong> ${latestReplyText}`;
+      document.getElementById("latest-json").textContent = JSON.stringify(
+        { extracted_details: st.extracted_details, rag_result: st.rag_result, decision: st.decision },
+        null,
+        2
+      );
+      renderSchedule(data.schedule);
+      renderCalls(data.call_responses);
+      renderWaitlist(data.waiting_list);
+      renderHumanQueue(data.human_handoff_cases);
+      showBanner(`Simulated call for ${visitId}: ${st.decision?.one_line_reason || ""}`, st.escalate_to_human);
+    });
+
+    document.getElementById("btn-mic").addEventListener("click", () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showBanner("Browser Web Speech Recognition is unavailable here; type Hindi or English text directly.", true);
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "en-IN";
+      rec.interimResults = false;
+      rec.onresult = e => {
+        document.getElementById("utterance-input").value = e.results[0][0].transcript;
+      };
+      rec.start();
+    });
+
+    document.getElementById("btn-speak-reply").addEventListener("click", () => {
+      if (!latestReplyText || !window.speechSynthesis) return;
+      const u = new SpeechSynthesisUtterance(latestReplyText);
+      u.lang = "en-IN";
+      window.speechSynthesis.speak(u);
+    });
+
+    (async () => {
+      const res = await fetch("/api/bootstrap");
+      const data = await res.json();
+      renderBootstrap(data);
+    })();
+  </script>
+</body>
+</html>

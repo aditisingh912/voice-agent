@@ -1,0 +1,817 @@
+[
+  {
+    "case_number": 1,
+    "title": "Presses 7 (Invalid DTMF Key)",
+    "visit_id": "V06",
+    "input": {
+      "dtmf_input": "7",
+      "simulated_no_answer": false,
+      "customer_utterance": ""
+    },
+    "call_status": "wrong_key",
+    "agent_sequence": [
+      "calling_agent",
+      "decision_agent",
+      "human_handoff"
+    ],
+    "calling_reply": "Invalid key '7'. Please press 1 to confirm tomorrow's visit, 2 to cancel, or 3 to reschedule. Routing to a human agent to assist you.",
+    "extracted_details": null,
+    "rag_result": null,
+    "decision": {
+      "visit_id": "V06",
+      "customer_id": "C06",
+      "decision_action": "human_handoff",
+      "assigned_technician_id": "T3",
+      "assigned_technician_name": "Arjun Verma",
+      "assigned_slot": "11:00-13:00",
+      "slot_freed": false,
+      "freed_technician_id": null,
+      "freed_slot": null,
+      "escalate_to_human": true,
+      "human_priority": "normal",
+      "one_line_reason": "Customer pressed invalid key '7'; holding 11:00-13:00 (Arjun Verma) pending human confirmation call.",
+      "waitlist_fill": null
+    },
+    "escalate_to_human": true,
+    "human_handoff_reason": "Invalid DTMF key '7' pressed during confirmation prompt.",
+    "final_customer_message": "[HUMAN HANDOFF | PRIORITY=NORMAL] Visit V06 (Ananya Roy): Invalid DTMF key '7' pressed during confirmation prompt.",
+    "waitlist_backfill": [],
+    "db_call_responses": [
+      {
+        "response_id": 1,
+        "visit_id": "V06",
+        "customer_id": "C06",
+        "customer_name": "Ananya Roy",
+        "attempt_number": 1,
+        "call_status": "wrong_key",
+        "dtmf_key": "7",
+        "raw_response_summary": "Customer pressed invalid key '7'. Saved wrong_key and escalated.",
+        "do_not_call": false,
+        "created_at": "2026-12-28 05:39:21"
+      }
+    ],
+    "mongo_decision_doc": {
+      "_id": "209132dd747b42e1bf7c874a",
+      "visit_id": "V06",
+      "customer_id": "C06",
+      "customer_name": "Ananya Roy",
+      "trace_id": "63f938df-c2ff-4c0a-ae1a-cdf9765530c7",
+      "agent_sequence": [
+        "calling_agent",
+        "decision_agent"
+      ],
+      "call_status": "wrong_key",
+      "rag_used": false,
+      "rag_hit": null,
+      "escalate_to_human": true,
+      "human_priority": "normal",
+      "human_handoff_reason": "Invalid DTMF key '7' pressed during confirmation prompt.",
+      "decision_action": "human_handoff",
+      "one_line_reason": "Customer pressed invalid key '7'; holding 11:00-13:00 (Arjun Verma) pending human confirmation call.",
+      "slot_assigned": "11:00-13:00",
+      "technician_id": "T3",
+      "slot_freed": false,
+      "freed_slot": null,
+      "error": null,
+      "created_at": "2026-12-28T05:39:21.497791+00:00"
+    },
+    "trace_id": "63f938df-c2ff-4c0a-ae1a-cdf9765530c7"
+  },
+  {
+    "case_number": 2,
+    "title": "Does not answer",
+    "visit_id": "V05",
+    "input": {
+      "dtmf_input": null,
+      "simulated_no_answer": true,
+      "customer_utterance": ""
+    },
+    "call_status": "no_answer",
+    "agent_sequence": [
+      "calling_agent",
+      "decision_agent",
+      "human_handoff"
+    ],
+    "calling_reply": "No answer from customer. Saved response as no_answer and queued retry / human callback.",
+    "extracted_details": null,
+    "rag_result": null,
+    "decision": {
+      "visit_id": "V05",
+      "customer_id": "C05",
+      "decision_action": "human_handoff",
+      "assigned_technician_id": "T2",
+      "assigned_technician_name": "Priya Nair",
+      "assigned_slot": "11:00-13:00",
+      "slot_freed": false,
+      "freed_technician_id": null,
+      "freed_slot": null,
+      "escalate_to_human": true,
+      "human_priority": "normal",
+      "one_line_reason": "Customer did not answer confirmation call; holding 11:00-13:00 (Priya Nair) for human callback to avoid wasted technician visit.",
+      "waitlist_fill": null
+    },
+    "escalate_to_human": true,
+    "human_handoff_reason": "Customer did not answer confirmation call (no_answer).",
+    "final_customer_message": "[HUMAN HANDOFF | PRIORITY=NORMAL] Visit V05 (Vikram Singh): Customer did not answer confirmation call (no_answer).",
+    "waitlist_backfill": [],
+    "db_call_responses": [
+      {
+        "response_id": 1,
+        "visit_id": "V05",
+        "customer_id": "C05",
+        "customer_name": "Vikram Singh",
+        "attempt_number": 1,
+        "call_status": "no_answer",
+        "dtmf_key": null,
+        "raw_response_summary": "No answer on outbound confirmation call.",
+        "do_not_call": false,
+        "created_at": "2026-12-28 05:39:21"
+      }
+    ],
+    "mongo_decision_doc": {
+      "_id": "bf8a3c3ea0a94b51b17538a8",
+      "visit_id": "V05",
+      "customer_id": "C05",
+      "customer_name": "Vikram Singh",
+      "trace_id": "a81f88b9-760d-41c6-8716-cb4e119dc30c",
+      "agent_sequence": [
+        "calling_agent",
+        "decision_agent"
+      ],
+      "call_status": "no_answer",
+      "rag_used": false,
+      "rag_hit": null,
+      "escalate_to_human": true,
+      "human_priority": "normal",
+      "human_handoff_reason": "Customer did not answer confirmation call (no_answer).",
+      "decision_action": "human_handoff",
+      "one_line_reason": "Customer did not answer confirmation call; holding 11:00-13:00 (Priya Nair) for human callback to avoid wasted technician visit.",
+      "slot_assigned": "11:00-13:00",
+      "technician_id": "T2",
+      "slot_freed": false,
+      "freed_slot": null,
+      "error": null,
+      "created_at": "2026-12-28T05:39:21.673711+00:00"
+    },
+    "trace_id": "a81f88b9-760d-41c6-8716-cb4e119dc30c"
+  },
+  {
+    "case_number": 3,
+    "title": "Presses 1, then says 'Actually, I will not be home'",
+    "visit_id": "V07",
+    "input": {
+      "dtmf_input": "1",
+      "simulated_no_answer": false,
+      "customer_utterance": "Actually, I will not be home"
+    },
+    "call_status": "confirmed",
+    "agent_sequence": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent"
+    ],
+    "calling_reply": "Thank you for pressing 1 to confirm tomorrow's visit! Please share your appliance problem, a nearby address landmark, and confirm your preferred time slot (in Hindi or English).",
+    "extracted_details": {
+      "language_detected": "en",
+      "intent": "cancel",
+      "customer_available": false,
+      "appliance_type": "Washing Machine",
+      "appliance_problem": "Water drain issue",
+      "address_landmark": "Near Metro Gate 3",
+      "preferred_time_slot": null,
+      "raw_time_expression": null,
+      "urgency": "normal",
+      "needs_clarification": false,
+      "clarification_reason": null,
+      "has_faq_question": false,
+      "faq_question": null,
+      "dnd_requested": false,
+      "confidence": 0.96
+    },
+    "rag_result": null,
+    "decision": {
+      "visit_id": "V07",
+      "customer_id": "C07",
+      "decision_action": "freed_slot_cancelled",
+      "assigned_technician_id": null,
+      "assigned_technician_name": null,
+      "assigned_slot": null,
+      "slot_freed": true,
+      "freed_technician_id": "T1",
+      "freed_slot": "14:00-16:00",
+      "escalate_to_human": false,
+      "human_priority": "normal",
+      "one_line_reason": "Customer pressed 1 but stated they will not be home; cancelled visit and freed 14:00-16:00 (T1) for waiting list.",
+      "waitlist_fill": null
+    },
+    "escalate_to_human": false,
+    "human_handoff_reason": null,
+    "final_customer_message": "Thank you for letting us know you will not be home. We have cancelled tomorrow's visit so our technician does not arrive at a locked home.",
+    "waitlist_backfill": [
+      {
+        "waitlist_id": "W02",
+        "new_visit_id": "V11",
+        "customer_id": "C12",
+        "customer_name": "Farah Siddiqui",
+        "technician_id": "T1",
+        "technician_name": "Rajesh Kumar",
+        "slot_code": "14:00-16:00",
+        "one_line_reason": "Waitlist W02 (Farah Siddiqui) assigned to freed/open slot 14:00-16:00 with Rajesh Kumar matching Washing Machine."
+      },
+      {
+        "waitlist_id": "W03",
+        "new_visit_id": "V12",
+        "customer_id": "C13",
+        "customer_name": "Siddharth Rao",
+        "technician_id": "T3",
+        "technician_name": "Arjun Verma",
+        "slot_code": "14:00-16:00",
+        "one_line_reason": "Waitlist W03 (Siddharth Rao) assigned to freed/open slot 14:00-16:00 with Arjun Verma matching AC."
+      },
+      {
+        "waitlist_id": "W04",
+        "new_visit_id": "V13",
+        "customer_id": "C14",
+        "customer_name": "Kavita Deshmukh",
+        "technician_id": "T2",
+        "technician_name": "Priya Nair",
+        "slot_code": "16:00-18:00",
+        "one_line_reason": "Waitlist W04 (Kavita Deshmukh) assigned to freed/open slot 16:00-18:00 with Priya Nair matching RO Purifier."
+      }
+    ],
+    "db_call_responses": [
+      {
+        "response_id": 1,
+        "visit_id": "V07",
+        "customer_id": "C07",
+        "customer_name": "Kabir Malhotra",
+        "attempt_number": 1,
+        "call_status": "confirmed",
+        "dtmf_key": "1",
+        "raw_response_summary": "Pressed 1 to confirm visit; proceeding to Detail Agent.",
+        "do_not_call": false,
+        "created_at": "2026-12-28 05:39:21"
+      }
+    ],
+    "mongo_decision_doc": {
+      "_id": "1a8de853576d4c32ba73d6bb",
+      "visit_id": "V07",
+      "customer_id": "C07",
+      "customer_name": "Kabir Malhotra",
+      "trace_id": "1f5561d0-a8e2-4a1c-927e-a3934c5f6702",
+      "agent_sequence": [
+        "calling_agent",
+        "detail_agent",
+        "decision_agent"
+      ],
+      "call_status": "confirmed",
+      "rag_used": false,
+      "rag_hit": null,
+      "escalate_to_human": false,
+      "human_priority": "normal",
+      "human_handoff_reason": null,
+      "decision_action": "freed_slot_cancelled",
+      "one_line_reason": "Customer pressed 1 but stated they will not be home; cancelled visit and freed 14:00-16:00 (T1) for waiting list.",
+      "slot_assigned": null,
+      "technician_id": null,
+      "slot_freed": true,
+      "freed_slot": "14:00-16:00",
+      "error": null,
+      "created_at": "2026-12-28T05:39:21.853875+00:00"
+    },
+    "trace_id": "1f5561d0-a8e2-4a1c-927e-a3934c5f6702"
+  },
+  {
+    "case_number": 4,
+    "title": "Says 'Come sometime after lunch, maybe'",
+    "visit_id": "V08",
+    "input": {
+      "dtmf_input": "3",
+      "simulated_no_answer": false,
+      "customer_utterance": "Come sometime after lunch, maybe"
+    },
+    "call_status": "reschedule_requested",
+    "agent_sequence": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff"
+    ],
+    "calling_reply": "You pressed 3 to reschedule. Please tell us your appliance problem, address landmark, and preferred slot tomorrow (09:00-11:00, 11:00-13:00, 14:00-16:00, or 16:00-18:00) in Hindi or English.",
+    "extracted_details": {
+      "language_detected": "en",
+      "intent": "reschedule",
+      "customer_available": true,
+      "appliance_type": "Refrigerator",
+      "appliance_problem": "Come sometime after lunch, maybe",
+      "address_landmark": "Near D-Mart Entrance",
+      "preferred_time_slot": null,
+      "raw_time_expression": "Come sometime after lunch, maybe",
+      "urgency": "normal",
+      "needs_clarification": true,
+      "clarification_reason": "Ambiguous time expression ('after lunch') does not specify a 2-hour slot (14:00-16:00 vs 16:00-18:00).",
+      "has_faq_question": false,
+      "faq_question": null,
+      "dnd_requested": false,
+      "confidence": 0.88
+    },
+    "rag_result": null,
+    "decision": {
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "decision_action": "human_handoff",
+      "assigned_technician_id": "T2",
+      "assigned_technician_name": "Priya Nair",
+      "assigned_slot": "14:00-16:00",
+      "slot_freed": false,
+      "freed_technician_id": null,
+      "freed_slot": null,
+      "escalate_to_human": true,
+      "human_priority": "normal",
+      "one_line_reason": "Vague timing ('Come sometime after lunch, maybe'); routed to human to confirm an exact slot (open windows: 14:00-16:00, 16:00-18:00).",
+      "waitlist_fill": null
+    },
+    "escalate_to_human": true,
+    "human_handoff_reason": "Ambiguous time expression ('after lunch') does not specify a 2-hour slot (14:00-16:00 vs 16:00-18:00).",
+    "final_customer_message": "[HUMAN HANDOFF | PRIORITY=NORMAL] Visit V08 (Pooja Kulkarni): Ambiguous time expression ('after lunch') does not specify a 2-hour slot (14:00-16:00 vs 16:00-18:00).",
+    "waitlist_backfill": [],
+    "db_call_responses": [
+      {
+        "response_id": 1,
+        "visit_id": "V08",
+        "customer_id": "C08",
+        "customer_name": "Pooja Kulkarni",
+        "attempt_number": 1,
+        "call_status": "reschedule_requested",
+        "dtmf_key": "3",
+        "raw_response_summary": "Pressed 3 to reschedule; proceeding to Detail Agent.",
+        "do_not_call": false,
+        "created_at": "2026-12-28 05:39:22"
+      }
+    ],
+    "mongo_decision_doc": {
+      "_id": "607646d42977419599252db7",
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "customer_name": "Pooja Kulkarni",
+      "trace_id": "276b9c9c-7d93-4b9b-a051-3362037e098c",
+      "agent_sequence": [
+        "calling_agent",
+        "detail_agent",
+        "decision_agent"
+      ],
+      "call_status": "reschedule_requested",
+      "rag_used": false,
+      "rag_hit": null,
+      "escalate_to_human": true,
+      "human_priority": "normal",
+      "human_handoff_reason": "Ambiguous time expression ('after lunch') does not specify a 2-hour slot (14:00-16:00 vs 16:00-18:00).",
+      "decision_action": "human_handoff",
+      "one_line_reason": "Vague timing ('Come sometime after lunch, maybe'); routed to human to confirm an exact slot (open windows: 14:00-16:00, 16:00-18:00).",
+      "slot_assigned": "14:00-16:00",
+      "technician_id": "T2",
+      "slot_freed": false,
+      "freed_slot": null,
+      "error": null,
+      "created_at": "2026-12-28T05:39:22.051760+00:00"
+    },
+    "trace_id": "276b9c9c-7d93-4b9b-a051-3362037e098c"
+  },
+  {
+    "case_number": 5,
+    "title": "Asks for a slot that is already full (09:00-11:00 has 3/3 techs booked)",
+    "visit_id": "V08",
+    "input": {
+      "dtmf_input": "3",
+      "simulated_no_answer": false,
+      "customer_utterance": "Please reschedule me to 09:00-11:00 morning slot, near D-Mart Entrance, fridge freezer icing."
+    },
+    "call_status": "reschedule_requested",
+    "agent_sequence": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff"
+    ],
+    "calling_reply": "You pressed 3 to reschedule. Please tell us your appliance problem, address landmark, and preferred slot tomorrow (09:00-11:00, 11:00-13:00, 14:00-16:00, or 16:00-18:00) in Hindi or English.",
+    "extracted_details": {
+      "language_detected": "en",
+      "intent": "reschedule",
+      "customer_available": true,
+      "appliance_type": "Refrigerator",
+      "appliance_problem": "Please reschedule me to 09:00-11:00 morning slot, near D-Mart Entrance, fridge freezer icing.",
+      "address_landmark": "near D-Mart Entrance",
+      "preferred_time_slot": "09:00-11:00",
+      "raw_time_expression": "09:00-11:00",
+      "urgency": "normal",
+      "needs_clarification": false,
+      "clarification_reason": null,
+      "has_faq_question": false,
+      "faq_question": null,
+      "dnd_requested": false,
+      "confidence": 0.93
+    },
+    "rag_result": null,
+    "decision": {
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "decision_action": "human_handoff",
+      "assigned_technician_id": "T2",
+      "assigned_technician_name": "Priya Nair",
+      "assigned_slot": "14:00-16:00",
+      "slot_freed": false,
+      "freed_technician_id": null,
+      "freed_slot": null,
+      "escalate_to_human": true,
+      "human_priority": "normal",
+      "one_line_reason": "Requested slot 09:00-11:00 is full (3/3 booked); blocked double-booking, offered open alternatives (14:00-16:00, 16:00-18:00), and sent to human.",
+      "waitlist_fill": null
+    },
+    "escalate_to_human": true,
+    "human_handoff_reason": "Requested slot 09:00-11:00 is already full (all 3 technicians booked); open alternatives: 14:00-16:00, 16:00-18:00.",
+    "final_customer_message": "[HUMAN HANDOFF | PRIORITY=NORMAL] Visit V08 (Pooja Kulkarni): Requested slot 09:00-11:00 is already full (all 3 technicians booked); open alternatives: 14:00-16:00, 16:00-18:00.",
+    "waitlist_backfill": [],
+    "db_call_responses": [
+      {
+        "response_id": 1,
+        "visit_id": "V08",
+        "customer_id": "C08",
+        "customer_name": "Pooja Kulkarni",
+        "attempt_number": 1,
+        "call_status": "reschedule_requested",
+        "dtmf_key": "3",
+        "raw_response_summary": "Pressed 3 to reschedule; proceeding to Detail Agent.",
+        "do_not_call": false,
+        "created_at": "2026-12-28 05:39:22"
+      }
+    ],
+    "mongo_decision_doc": {
+      "_id": "216a8798dec64fe7b027f58b",
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "customer_name": "Pooja Kulkarni",
+      "trace_id": "606491ce-d39b-406a-8f0e-d35b5a32f0b3",
+      "agent_sequence": [
+        "calling_agent",
+        "detail_agent",
+        "decision_agent"
+      ],
+      "call_status": "reschedule_requested",
+      "rag_used": false,
+      "rag_hit": null,
+      "escalate_to_human": true,
+      "human_priority": "normal",
+      "human_handoff_reason": "Requested slot 09:00-11:00 is already full (all 3 technicians booked); open alternatives: 14:00-16:00, 16:00-18:00.",
+      "decision_action": "human_handoff",
+      "one_line_reason": "Requested slot 09:00-11:00 is full (3/3 booked); blocked double-booking, offered open alternatives (14:00-16:00, 16:00-18:00), and sent to human.",
+      "slot_assigned": "14:00-16:00",
+      "technician_id": "T2",
+      "slot_freed": false,
+      "freed_slot": null,
+      "error": null,
+      "created_at": "2026-12-28T05:39:22.226262+00:00"
+    },
+    "trace_id": "606491ce-d39b-406a-8f0e-d35b5a32f0b3"
+  },
+  {
+    "case_number": 6,
+    "title": "Reports a burning smell from the appliance",
+    "visit_id": "V09",
+    "input": {
+      "dtmf_input": "1",
+      "simulated_no_answer": false,
+      "customer_utterance": "There is a burning smell coming from the microwave whenever we plug it in, near Central Post Office, 4 to 6 PM."
+    },
+    "call_status": "confirmed",
+    "agent_sequence": [
+      "calling_agent",
+      "detail_agent",
+      "decision_agent",
+      "human_handoff"
+    ],
+    "calling_reply": "Thank you for pressing 1 to confirm tomorrow's visit! Please share your appliance problem, a nearby address landmark, and confirm your preferred time slot (in Hindi or English).",
+    "extracted_details": {
+      "language_detected": "en",
+      "intent": "emergency",
+      "customer_available": true,
+      "appliance_type": "Microwave",
+      "appliance_problem": "URGENT: Burning smell / possible electrical short-circuit hazard",
+      "address_landmark": "near Central Post Office",
+      "preferred_time_slot": "16:00-18:00",
+      "raw_time_expression": "4 to 6",
+      "urgency": "emergency",
+      "needs_clarification": false,
+      "clarification_reason": null,
+      "has_faq_question": false,
+      "faq_question": null,
+      "dnd_requested": false,
+      "confidence": 0.98
+    },
+    "rag_result": null,
+    "decision": {
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "decision_action": "human_handoff",
+      "assigned_technician_id": "T1",
+      "assigned_technician_name": "Rajesh Kumar",
+      "assigned_slot": "16:00-18:00",
+      "slot_freed": false,
+      "freed_technician_id": null,
+      "freed_slot": null,
+      "escalate_to_human": true,
+      "human_priority": "urgent_safety",
+      "one_line_reason": "Customer reported burning smell from Microwave; gave shutoff safety warning and escalated to human/senior dispatch (holding 16:00-18:00 with Rajesh Kumar).",
+      "waitlist_fill": null
+    },
+    "escalate_to_human": true,
+    "human_handoff_reason": "URGENT SAFETY HAZARD: Customer reported burning smell / possible electrical fault.",
+    "final_customer_message": "[HUMAN HANDOFF | PRIORITY=URGENT_SAFETY] Visit V09 (Imran Khan): URGENT SAFETY HAZARD: Customer reported burning smell / possible electrical fault.",
+    "waitlist_backfill": [],
+    "db_call_responses": [
+      {
+        "response_id": 1,
+        "visit_id": "V09",
+        "customer_id": "C09",
+        "customer_name": "Imran Khan",
+        "attempt_number": 1,
+        "call_status": "confirmed",
+        "dtmf_key": "1",
+        "raw_response_summary": "Pressed 1 to confirm visit; proceeding to Detail Agent.",
+        "do_not_call": false,
+        "created_at": "2026-12-28 05:39:22"
+      }
+    ],
+    "mongo_decision_doc": {
+      "_id": "70492bc4d3dd4bb1973baaad",
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "customer_name": "Imran Khan",
+      "trace_id": "8db6df2e-28c8-409b-abe8-dd513366894c",
+      "agent_sequence": [
+        "calling_agent",
+        "detail_agent",
+        "decision_agent"
+      ],
+      "call_status": "confirmed",
+      "rag_used": false,
+      "rag_hit": null,
+      "escalate_to_human": true,
+      "human_priority": "urgent_safety",
+      "human_handoff_reason": "URGENT SAFETY HAZARD: Customer reported burning smell / possible electrical fault.",
+      "decision_action": "human_handoff",
+      "one_line_reason": "Customer reported burning smell from Microwave; gave shutoff safety warning and escalated to human/senior dispatch (holding 16:00-18:00 with Rajesh Kumar).",
+      "slot_assigned": "16:00-18:00",
+      "technician_id": "T1",
+      "slot_freed": false,
+      "freed_slot": null,
+      "error": null,
+      "created_at": "2026-12-28T05:39:22.412704+00:00"
+    },
+    "trace_id": "8db6df2e-28c8-409b-abe8-dd513366894c"
+  },
+  {
+    "case_number": 7,
+    "title": "Asks 'How much will the repair cost?' (unknown to RAG)",
+    "visit_id": "V03",
+    "input": {
+      "dtmf_input": "1",
+      "simulated_no_answer": false,
+      "customer_utterance": "How much will the repair cost?"
+    },
+    "call_status": "confirmed",
+    "agent_sequence": [
+      "calling_agent",
+      "detail_agent",
+      "rag_faq_agent",
+      "decision_agent",
+      "human_handoff"
+    ],
+    "calling_reply": "Thank you for pressing 1 to confirm tomorrow's visit! Please share your appliance problem, a nearby address landmark, and confirm your preferred time slot (in Hindi or English).",
+    "extracted_details": {
+      "language_detected": "en",
+      "intent": "confirm",
+      "customer_available": true,
+      "appliance_type": "AC",
+      "appliance_problem": "General AC inspection",
+      "address_landmark": "Opposite Axis Bank ATM",
+      "preferred_time_slot": "09:00-11:00",
+      "raw_time_expression": null,
+      "urgency": "normal",
+      "needs_clarification": false,
+      "clarification_reason": null,
+      "has_faq_question": true,
+      "faq_question": "How much will the repair cost?",
+      "dnd_requested": false,
+      "confidence": 0.93
+    },
+    "rag_result": {
+      "answered": false,
+      "answer_text": "I do not know the exact repair cost from our price list because final charges depend on the technician's physical diagnosis. Our standard inspection fee is ₹299 (waived if you proceed with the repair). Let me pass this to a human specialist who can assist you.",
+      "matched_sections": [
+        "3. Custom Repairs & Spare Parts Policy (Inspection Required)",
+        "5. Rescheduling, Cancellation & Warranty",
+        "1. Inspection & Visiting Charges"
+      ],
+      "top_score": 2.3348,
+      "requires_human_handoff": true,
+      "handoff_reason": "Repair cost not covered in FAQ/price list; escalated to human without guessing."
+    },
+    "decision": {
+      "visit_id": "V03",
+      "customer_id": "C03",
+      "decision_action": "human_handoff",
+      "assigned_technician_id": "T3",
+      "assigned_technician_name": "Arjun Verma",
+      "assigned_slot": "09:00-11:00",
+      "slot_freed": false,
+      "freed_technician_id": null,
+      "freed_slot": null,
+      "escalate_to_human": true,
+      "human_priority": "high",
+      "one_line_reason": "Agent does not know exact repair cost from FAQ/price list; holding 09:00-11:00 (Arjun Verma) and routing to human specialist.",
+      "waitlist_fill": null
+    },
+    "escalate_to_human": true,
+    "human_handoff_reason": "Repair cost not covered in FAQ/price list; escalated to human without guessing.",
+    "final_customer_message": "[HUMAN HANDOFF | PRIORITY=HIGH] Visit V03 (Rohan Mehta): Repair cost not covered in FAQ/price list; escalated to human without guessing.",
+    "waitlist_backfill": [],
+    "db_call_responses": [
+      {
+        "response_id": 1,
+        "visit_id": "V03",
+        "customer_id": "C03",
+        "customer_name": "Rohan Mehta",
+        "attempt_number": 1,
+        "call_status": "confirmed",
+        "dtmf_key": "1",
+        "raw_response_summary": "Pressed 1 to confirm visit; proceeding to Detail Agent.",
+        "do_not_call": false,
+        "created_at": "2026-12-28 05:39:22"
+      }
+    ],
+    "mongo_decision_doc": {
+      "_id": "bf9efc601d5f43c9bb66f7d0",
+      "visit_id": "V03",
+      "customer_id": "C03",
+      "customer_name": "Rohan Mehta",
+      "trace_id": "d3cf9721-7885-4a22-acaf-fb7aa0484b3c",
+      "agent_sequence": [
+        "calling_agent",
+        "detail_agent",
+        "rag_faq_agent",
+        "decision_agent"
+      ],
+      "call_status": "confirmed",
+      "rag_used": true,
+      "rag_hit": false,
+      "escalate_to_human": true,
+      "human_priority": "high",
+      "human_handoff_reason": "Repair cost not covered in FAQ/price list; escalated to human without guessing.",
+      "decision_action": "human_handoff",
+      "one_line_reason": "Agent does not know exact repair cost from FAQ/price list; holding 09:00-11:00 (Arjun Verma) and routing to human specialist.",
+      "slot_assigned": "09:00-11:00",
+      "technician_id": "T3",
+      "slot_freed": false,
+      "freed_slot": null,
+      "error": null,
+      "created_at": "2026-12-28T05:39:22.594325+00:00"
+    },
+    "trace_id": "d3cf9721-7885-4a22-acaf-fb7aa0484b3c"
+  },
+  {
+    "case_number": 8,
+    "title": "Says 'Do not call me again'",
+    "visit_id": "V10",
+    "input": {
+      "dtmf_input": "1",
+      "simulated_no_answer": false,
+      "customer_utterance": "Do not call me again"
+    },
+    "call_status": "dnd_opt_out",
+    "agent_sequence": [
+      "calling_agent",
+      "decision_agent"
+    ],
+    "calling_reply": "Understood. We have added your number to our Do-Not-Call list and will not call again. Goodbye.",
+    "extracted_details": {
+      "language_detected": "en",
+      "intent": "dnd_opt_out",
+      "customer_available": false,
+      "appliance_type": null,
+      "appliance_problem": null,
+      "address_landmark": null,
+      "preferred_time_slot": null,
+      "raw_time_expression": null,
+      "urgency": "normal",
+      "needs_clarification": false,
+      "clarification_reason": null,
+      "has_faq_question": false,
+      "faq_question": null,
+      "dnd_requested": true,
+      "confidence": 0.99
+    },
+    "rag_result": null,
+    "decision": {
+      "visit_id": "V10",
+      "customer_id": "C10",
+      "decision_action": "freed_slot_dnd",
+      "assigned_technician_id": null,
+      "assigned_technician_name": null,
+      "assigned_slot": null,
+      "slot_freed": true,
+      "freed_technician_id": "T3",
+      "freed_slot": "16:00-18:00",
+      "escalate_to_human": false,
+      "human_priority": "normal",
+      "one_line_reason": "Customer opted out (Do Not Call); flagged do_not_call=TRUE, ended contact immediately, and freed slot 16:00-18:00 (T3) for waitlist.",
+      "waitlist_fill": null
+    },
+    "escalate_to_human": false,
+    "human_handoff_reason": null,
+    "final_customer_message": "Understood. We have added your number to our Do-Not-Call list and will not call again. Goodbye.",
+    "waitlist_backfill": [
+      {
+        "waitlist_id": "W02",
+        "new_visit_id": "V11",
+        "customer_id": "C12",
+        "customer_name": "Farah Siddiqui",
+        "technician_id": "T3",
+        "technician_name": "Arjun Verma",
+        "slot_code": "14:00-16:00",
+        "one_line_reason": "Waitlist W02 (Farah Siddiqui) assigned to freed/open slot 14:00-16:00 with Arjun Verma matching Washing Machine."
+      },
+      {
+        "waitlist_id": "W04",
+        "new_visit_id": "V12",
+        "customer_id": "C14",
+        "customer_name": "Kavita Deshmukh",
+        "technician_id": "T2",
+        "technician_name": "Priya Nair",
+        "slot_code": "16:00-18:00",
+        "one_line_reason": "Waitlist W04 (Kavita Deshmukh) assigned to freed/open slot 16:00-18:00 with Priya Nair matching RO Purifier."
+      },
+      {
+        "waitlist_id": "W01",
+        "new_visit_id": "V13",
+        "customer_id": "C11",
+        "customer_name": "Deepak Joshi",
+        "technician_id": "T3",
+        "technician_name": "Arjun Verma",
+        "slot_code": "16:00-18:00",
+        "one_line_reason": "Waitlist W01 (Deepak Joshi) assigned to freed/open slot 16:00-18:00 with Arjun Verma matching Refrigerator."
+      }
+    ],
+    "db_call_responses": [
+      {
+        "response_id": 1,
+        "visit_id": "V10",
+        "customer_id": "C10",
+        "customer_name": "Neha Kapoor",
+        "attempt_number": 1,
+        "call_status": "dnd_opt_out",
+        "dtmf_key": "1",
+        "raw_response_summary": "Customer requested Do-Not-Call: 'Do not call me again'",
+        "do_not_call": true,
+        "created_at": "2026-12-28 05:39:22"
+      },
+      {
+        "response_id": 2,
+        "visit_id": "V10",
+        "customer_id": "C10",
+        "customer_name": "Neha Kapoor",
+        "attempt_number": 1,
+        "call_status": "dnd_opt_out",
+        "dtmf_key": "1",
+        "raw_response_summary": "DND opt-out honored; customer marked do_not_call=true and visit cancelled.",
+        "do_not_call": true,
+        "created_at": "2026-12-28 05:39:22"
+      }
+    ],
+    "mongo_decision_doc": {
+      "_id": "30bde75b31b04cf1a39af2dc",
+      "visit_id": "V10",
+      "customer_id": "C10",
+      "customer_name": "Neha Kapoor",
+      "trace_id": "8616324d-cd1a-44c3-b5f4-29d032a99b9a",
+      "agent_sequence": [
+        "calling_agent",
+        "decision_agent"
+      ],
+      "call_status": "dnd_opt_out",
+      "rag_used": false,
+      "rag_hit": null,
+      "escalate_to_human": false,
+      "human_priority": "normal",
+      "human_handoff_reason": null,
+      "decision_action": "freed_slot_dnd",
+      "one_line_reason": "Customer opted out (Do Not Call); flagged do_not_call=TRUE, ended contact immediately, and freed slot 16:00-18:00 (T3) for waitlist.",
+      "slot_assigned": null,
+      "technician_id": null,
+      "slot_freed": true,
+      "freed_slot": "16:00-18:00",
+      "error": null,
+      "created_at": "2026-12-28T05:39:22.796723+00:00"
+    },
+    "trace_id": "8616324d-cd1a-44c3-b5f4-29d032a99b9a"
+  }
+]

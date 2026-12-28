@@ -1,0 +1,26 @@
+# Core AI / Agent Orchestration
+langgraph>=0.2.60
+langchain>=0.3.14
+langchain-core>=0.3.28
+langchain-google-genai>=2.0.8
+langchain-openai>=0.2.14
+langsmith>=0.2.10
+
+# RAG / Embeddings / Retrieval
+rank-bm25>=0.2.2
+scikit-learn>=1.5.2
+
+# Databases
+psycopg[binary]>=3.2.3
+pymongo>=4.10.1
+
+# API & Web Simulator
+fastapi>=0.115.6
+uvicorn[standard]>=0.32.1
+pydantic>=2.10.3
+pydantic-settings>=2.6.1
+python-dotenv>=1.0.1
+
+# Testing & Quality
+pytest>=8.3.4
+ruff>=0.8.4

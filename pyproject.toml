@@ -1,0 +1,17 @@
+[project]
+name = "voice-repair-agent"
+version = "1.0.0"
+description = "Voice AI Agent system for home appliance repair visit confirmation, multilingual detail extraction, RAG FAQ, and conflict-free technician scheduling."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
