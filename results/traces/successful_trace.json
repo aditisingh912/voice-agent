@@ -1,11 +1,11 @@
 {
-  "id": "7d4856f9-9e6d-419e-9878-fa9678aa8046",
-  "trace_id": "7d4856f9-9e6d-419e-9878-fa9678aa8046",
+  "id": "4747ae18-e531-4903-8516-ea45a317580d",
+  "trace_id": "4747ae18-e531-4903-8516-ea45a317580d",
   "name": "visit_confirmation_V02",
   "run_type": "chain",
   "project_name": "voice-repair-agent-demo",
-  "start_time": "2026-12-28T05:39:23.311641+00:00",
-  "end_time": "2026-12-28T05:39:23.350068+00:00",
+  "start_time": "2026-12-28T05:44:25.744638+00:00",
+  "end_time": "2026-12-28T05:44:25.777541+00:00",
   "status": "success",
   "inputs": {
     "visit_id": "V02",
@@ -39,13 +39,13 @@
   "error": null,
   "child_runs": [
     {
-      "id": "0845c5ae-21f3-4c78-8db7-970609a93b38",
-      "trace_id": "7d4856f9-9e6d-419e-9878-fa9678aa8046",
-      "parent_run_id": "7d4856f9-9e6d-419e-9878-fa9678aa8046",
+      "id": "4af554c4-802a-4954-aac7-b735efd1a3f0",
+      "trace_id": "4747ae18-e531-4903-8516-ea45a317580d",
+      "parent_run_id": "4747ae18-e531-4903-8516-ea45a317580d",
       "name": "calling_agent",
       "run_type": "chain",
-      "start_time": "2026-12-28T05:39:23.311695+00:00",
-      "end_time": "2026-12-28T05:39:23.323805+00:00",
+      "start_time": "2026-12-28T05:44:25.744683+00:00",
+      "end_time": "2026-12-28T05:44:25.756861+00:00",
       "status": "success",
       "inputs": {
         "dtmf": "1"
@@ -57,13 +57,13 @@
       "error": null
     },
     {
-      "id": "a8f686c6-60b9-4fc5-9b17-f4c216a4a939",
-      "trace_id": "7d4856f9-9e6d-419e-9878-fa9678aa8046",
-      "parent_run_id": "7d4856f9-9e6d-419e-9878-fa9678aa8046",
+      "id": "13e26a30-0848-49a1-916d-d1c186739b6f",
+      "trace_id": "4747ae18-e531-4903-8516-ea45a317580d",
+      "parent_run_id": "4747ae18-e531-4903-8516-ea45a317580d",
       "name": "detail_agent",
       "run_type": "chain",
-      "start_time": "2026-12-28T05:39:23.323881+00:00",
-      "end_time": "2026-12-28T05:39:23.324569+00:00",
+      "start_time": "2026-12-28T05:44:25.756927+00:00",
+      "end_time": "2026-12-28T05:44:25.757499+00:00",
       "status": "success",
       "inputs": {
         "utterance": "मेरी वाशिंग मशीन स्पिन नहीं कर रही है, शिव मंदिर के पास घर है, सुबह 9 से 11 बजे ठीक रहेगा।"
@@ -91,13 +91,13 @@
       "error": null
     },
     {
-      "id": "a757ceff-eac6-4f13-8a1a-9fd647768928",
-      "trace_id": "7d4856f9-9e6d-419e-9878-fa9678aa8046",
-      "parent_run_id": "7d4856f9-9e6d-419e-9878-fa9678aa8046",
+      "id": "1d0fa258-1287-4a08-93c7-efc56a3cf2b3",
+      "trace_id": "4747ae18-e531-4903-8516-ea45a317580d",
+      "parent_run_id": "4747ae18-e531-4903-8516-ea45a317580d",
       "name": "decision_agent",
       "run_type": "chain",
-      "start_time": "2026-12-28T05:39:23.324598+00:00",
-      "end_time": "2026-12-28T05:39:23.350056+00:00",
+      "start_time": "2026-12-28T05:44:25.757523+00:00",
+      "end_time": "2026-12-28T05:44:25.777528+00:00",
       "status": "success",
       "inputs": {
         "call_status": "confirmed"

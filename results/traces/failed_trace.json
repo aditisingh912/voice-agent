@@ -1,11 +1,11 @@
 {
-  "id": "4ac70d9a-d3b2-41da-ab14-c673fe5c5279",
-  "trace_id": "4ac70d9a-d3b2-41da-ab14-c673fe5c5279",
+  "id": "20daacec-0ae9-4b2c-9e52-9bcd25669129",
+  "trace_id": "20daacec-0ae9-4b2c-9e52-9bcd25669129",
   "name": "langgraph_visit_V99_failure_demo",
   "run_type": "chain",
   "project_name": "voice-repair-agent-demo",
-  "start_time": "2026-12-28T05:39:23.350486+00:00",
-  "end_time": "2026-12-28T05:39:23.350821+00:00",
+  "start_time": "2026-12-28T05:44:25.777989+00:00",
+  "end_time": "2026-12-28T05:44:25.778367+00:00",
   "status": "error",
   "inputs": {
     "visit_id": "V99",
@@ -16,13 +16,13 @@
   "error": "KeyError: 'Visit V99 not found' (simulated upstream booking lookup failure -> circuit breaker triggered human fallback)",
   "child_runs": [
     {
-      "id": "4e67376a-6fbe-496f-bb78-f4382efe6bb9",
-      "trace_id": "4ac70d9a-d3b2-41da-ab14-c673fe5c5279",
-      "parent_run_id": "4ac70d9a-d3b2-41da-ab14-c673fe5c5279",
+      "id": "c64dadc8-1d4d-485b-bb57-a83e96d5c17e",
+      "trace_id": "20daacec-0ae9-4b2c-9e52-9bcd25669129",
+      "parent_run_id": "20daacec-0ae9-4b2c-9e52-9bcd25669129",
       "name": "calling_agent",
       "run_type": "chain",
-      "start_time": "2026-12-28T05:39:23.350503+00:00",
-      "end_time": "2026-12-28T05:39:23.350811+00:00",
+      "start_time": "2026-12-28T05:44:25.778010+00:00",
+      "end_time": "2026-12-28T05:44:25.778354+00:00",
       "status": "error",
       "inputs": {
         "visit_id": "V99"

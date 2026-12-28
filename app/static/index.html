@@ -393,6 +393,14 @@
             <button id="btn-speak-reply" type="button" title="Read agent reply aloud">TTS</button>
           </div>
 
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <label for="twilio-phone">Real Outbound Call via Twilio (Consented Numbers Only)</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input id="twilio-phone" type="text" placeholder="+9198XXXXXXXX (must be in TWILIO_ALLOWED_NUMBERS)" />
+              <button id="btn-twilio-call" type="button" class="secondary" style="white-space:nowrap;">Call via Twilio</button>
+            </div>
+          </div>
+
           <div style="margin-top:16px;">
             <label>Latest Execution Output & Extracted JSON</label>
             <div id="latest-summary" style="font-size:0.84rem; margin-bottom:6px;"></div>
@@ -758,6 +766,23 @@
       const u = new SpeechSynthesisUtterance(latestReplyText);
       u.lang = "en-IN";
       window.speechSynthesis.speak(u);
+    });
+
+    document.getElementById("btn-twilio-call").addEventListener("click", async () => {
+      const visitId = document.getElementById("select-visit").value;
+      const toPhone = document.getElementById("twilio-phone").value.trim() || null;
+      const res = await fetch("/api/twilio/call-visit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visit_id: visitId, to_phone: toPhone }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showBanner(`Twilio call blocked/not configured: ${data.detail || res.statusText}`, true);
+        return;
+      }
+      document.getElementById("latest-json").textContent = JSON.stringify(data, null, 2);
+      showBanner(`Twilio call placed (SID: ${data.call.sid}) to ${data.call.to} for ${visitId}.`);
     });
 
     (async () => {

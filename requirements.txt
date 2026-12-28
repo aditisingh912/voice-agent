@@ -14,12 +14,13 @@ scikit-learn>=1.5.2
 psycopg[binary]>=3.2.3
 pymongo>=4.10.1
 
-# API & Web Simulator
+# API, Telephony & Web Simulator
 fastapi>=0.115.6
 uvicorn[standard]>=0.32.1
 pydantic>=2.10.3
 pydantic-settings>=2.6.1
 python-dotenv>=1.0.1
+twilio>=9.3.0
 
 # Testing & Quality
 pytest>=8.3.4

@@ -168,7 +168,7 @@
       "dtmf_key": "1",
       "raw_response_summary": "Pressed 1 to confirm visit; proceeding to Detail Agent.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:20"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 2,
@@ -180,7 +180,7 @@
       "dtmf_key": "1",
       "raw_response_summary": "Pressed 1 to confirm visit; proceeding to Detail Agent.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:20"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 3,
@@ -192,7 +192,7 @@
       "dtmf_key": "1",
       "raw_response_summary": "Pressed 1 to confirm visit; proceeding to Detail Agent.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:20"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 4,
@@ -204,7 +204,7 @@
       "dtmf_key": "2",
       "raw_response_summary": "Pressed 2 to cancel tomorrow's visit.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:21"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 5,
@@ -216,7 +216,7 @@
       "dtmf_key": null,
       "raw_response_summary": "No answer on outbound confirmation call.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:21"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 6,
@@ -228,7 +228,7 @@
       "dtmf_key": "7",
       "raw_response_summary": "Customer pressed invalid key '7'. Saved wrong_key and escalated.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:21"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 7,
@@ -240,7 +240,7 @@
       "dtmf_key": "1",
       "raw_response_summary": "Pressed 1 to confirm visit; proceeding to Detail Agent.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:21"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 8,
@@ -252,7 +252,7 @@
       "dtmf_key": "3",
       "raw_response_summary": "Pressed 3 to reschedule; proceeding to Detail Agent.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:21"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 9,
@@ -264,7 +264,7 @@
       "dtmf_key": "1",
       "raw_response_summary": "Pressed 1 to confirm visit; proceeding to Detail Agent.",
       "do_not_call": false,
-      "created_at": "2026-12-28 05:39:21"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 10,
@@ -276,7 +276,7 @@
       "dtmf_key": "1",
       "raw_response_summary": "Customer requested Do-Not-Call: 'Do not call me again'",
       "do_not_call": true,
-      "created_at": "2026-12-28 05:39:21"
+      "created_at": "2026-12-28 05:44:23"
     },
     {
       "response_id": 11,
@@ -288,7 +288,7 @@
       "dtmf_key": "1",
       "raw_response_summary": "DND opt-out honored; customer marked do_not_call=true and visit cancelled.",
       "do_not_call": true,
-      "created_at": "2026-12-28 05:39:21"
+      "created_at": "2026-12-28 05:44:23"
     }
   ],
   "waiting_list": [
@@ -335,11 +335,11 @@
   ],
   "human_handoff_cases": [
     {
-      "_id": "a485eeab7981428aab380d6f",
+      "_id": "fcac36ddc2ec423b990e941e",
       "visit_id": "V09",
       "customer_id": "C09",
       "customer_name": "Imran Khan",
-      "trace_id": "2f02accf-d420-4f23-aa9f-7aa2b5366ae6",
+      "trace_id": "c300419c-4187-4740-97bf-cc9fbfe17474",
       "agent_sequence": [
         "calling_agent",
         "detail_agent",
@@ -358,14 +358,14 @@
       "slot_freed": false,
       "freed_slot": null,
       "error": null,
-      "created_at": "2026-12-28T05:39:21.246175+00:00"
+      "created_at": "2026-12-28T05:44:23.743212+00:00"
     },
     {
-      "_id": "22ba704ecf074ace8a910ac9",
+      "_id": "8832d1d6015b4565845815a6",
       "visit_id": "V08",
       "customer_id": "C08",
       "customer_name": "Pooja Kulkarni",
-      "trace_id": "772aa450-399a-4960-b5ed-02b2bccda0ce",
+      "trace_id": "01261e3d-033c-437d-918b-e25679448d40",
       "agent_sequence": [
         "calling_agent",
         "detail_agent",
@@ -384,14 +384,14 @@
       "slot_freed": false,
       "freed_slot": null,
       "error": null,
-      "created_at": "2026-12-28T05:39:21.211802+00:00"
+      "created_at": "2026-12-28T05:44:23.706244+00:00"
     },
     {
-      "_id": "2b162f99d4a843eda9d25706",
+      "_id": "535cd98443c44d208a36b642",
       "visit_id": "V06",
       "customer_id": "C06",
       "customer_name": "Ananya Roy",
-      "trace_id": "e27627cf-6561-4b66-b500-b91b4d1ef72d",
+      "trace_id": "e87ebc10-a4cb-41a7-8b5d-27b84fd51a91",
       "agent_sequence": [
         "calling_agent",
         "decision_agent"
@@ -409,14 +409,14 @@
       "slot_freed": false,
       "freed_slot": null,
       "error": null,
-      "created_at": "2026-12-28T05:39:21.135774+00:00"
+      "created_at": "2026-12-28T05:44:23.635261+00:00"
     },
     {
-      "_id": "70ce1466fb8b4ac8bab1e8b2",
+      "_id": "33a7d4de125940e3a35eb86b",
       "visit_id": "V05",
       "customer_id": "C05",
       "customer_name": "Vikram Singh",
-      "trace_id": "a75a941c-9c81-49db-8d94-38b6483a31ff",
+      "trace_id": "c654a13b-6124-4e36-bfbb-581237c468c9",
       "agent_sequence": [
         "calling_agent",
         "decision_agent"
@@ -434,7 +434,7 @@
       "slot_freed": false,
       "freed_slot": null,
       "error": null,
-      "created_at": "2026-12-28T05:39:21.098383+00:00"
+      "created_at": "2026-12-28T05:44:23.602470+00:00"
     }
   ]
 }

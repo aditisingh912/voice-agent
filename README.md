@@ -104,10 +104,29 @@ python3 -m scripts.capture_langsmith_traces
 uvicorn app.api:app --port 8000
 ```
 
+### Option C: Real Phone Calls via Twilio (Own / Consented Numbers Only)
+The system includes full Twilio TwiML webhooks (`/webhooks/twilio/voice`, `/webhooks/twilio/dtmf`, `/webhooks/twilio/details`, `/webhooks/twilio/no-answer`, `/webhooks/twilio/status`) and outbound dialing (`POST /api/twilio/call-visit` or CLI `twilio-call`):
+1. Start the FastAPI server and expose port `8000` with HTTPS (`ngrok http 8000`).
+2. Add your Twilio credentials and safety allowlist to `.env`:
+   ```env
+   TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxx
+   TWILIO_AUTH_TOKEN=xxxxxxxxxxxxxxxxxxxxxx
+   TWILIO_FROM_NUMBER=+1XXXXXXXXXX
+   TWILIO_ALLOWED_NUMBERS=+91YOUR_VERIFIED_NUMBER
+   TWILIO_VALIDATE_SIGNATURE=true
+   PUBLIC_WEBHOOK_BASE_URL=https://your-ngrok-url.ngrok-free.app
+   ```
+   *(Only numbers explicitly listed in `TWILIO_ALLOWED_NUMBERS` can be dialed—preventing calls to unconsented mock numbers.)*
+3. Trigger a live confirmation call via CLI or the Web Workbench **Call via Twilio** button:
+   ```bash
+   python -m app.cli twilio-call --visit-id V02 --to-phone +91YOUR_VERIFIED_NUMBER
+   ```
+
 ---
 
 ## Repository Deliverables Checklist
 - **LangGraph + LangChain + RAG + LangSmith code**: `app/graph.py`, `app/agents/*.py`, `app/llm/extractor.py`, `app/rag/knowledge_base.py`, `app/tracing/langsmith_tracer.py`
+- **Real Twilio Voice Calling & TwiML Webhooks**: `app/telephony/twilio_client.py`, `app/api.py`, `tests/test_twilio.py`
 - **Database schemas & queries**: `db/postgres_schema.sql`, `db/queries.sql`, `app/db/postgres_repo.py`, `app/db/mongo_repo.py`
 - **8 Test Case Results**: `scripts/run_test_cases.py`, `results/test_case_results.md`, `results/test_case_results.json`
 - **10 Fine-Tuning JSONL Samples (Hindi / Hinglish / English)**: `training_data/hindi_english_extraction.jsonl`
